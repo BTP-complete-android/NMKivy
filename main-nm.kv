@@ -162,16 +162,14 @@
             multiline: False
             font_size: '17dp'
             size_hint: 0.7, 0.6
-            #focus: True
             password: False
+            on_text_validate: root.on_start_button_clicked()
 
     BoxLayout:
         CheckBox:
             size_hint: 0.1, 0.5
             state: 'down'
-            on_state:
-                if self.state == 'down': root.input.password = False
-                else: root.input.password = True
+            on_state: root.on_show_password_toggled(self.state == 'down')
 
         MyLabel:
             text: root.text_show

@@ -16,11 +16,15 @@ logging.addLevelName(logging.INFO + 5, 'TRACE')
 
 import logging.handlers
 import os
+import tempfile
 from copy import copy
 
-LOGDIR = '/data/userdata/.schoolsplay.rc/logs'
-if not os.path.exists(LOGDIR):
-    os.makedirs(LOGDIR)
+LOGDIR = os.environ.get('NMKIVY_LOGDIR', '/data/userdata/.schoolsplay.rc/logs')
+try:
+    os.makedirs(LOGDIR, exist_ok=True)
+except OSError:
+    LOGDIR = os.path.join(tempfile.gettempdir(), 'nmkivy-logs')
+    os.makedirs(LOGDIR, exist_ok=True)
 LOGPATH = os.path.join(LOGDIR, 'NMKivy.log')
 
 use_color =True

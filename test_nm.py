@@ -37,9 +37,10 @@ SPLogging.start()
 # for item in result:
 #     print(item)
 
-print("\n=========== stuff ================\n")
-import utils
-utils.delete_all_connections()
+if __name__ == "__main__":
+    print("\n=========== stuff ================\n")
+    import utils
+    utils.delete_all_connections()
 
 # result = nmcli.connection.up('TuxhomeAsusGuest1')
 # print(f"result wifi_connect: {result}")
